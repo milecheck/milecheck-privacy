@@ -284,7 +284,7 @@
   <main class="content">
     <p class="doc-label">Legal</p>
     <h1>Privacy Policy</h1>
-    <p class="last-updated">Last updated <span class="mono">November 29, 2026</span></p>
+    <p class="last-updated">Last updated <span class="mono">December 4, 2026</span></p>
 
     <p class="intro">MileCheck (&ldquo;the App&rdquo;) is committed to protecting your privacy. This Privacy Policy explains how we collect, use, and safeguard your information when you use our mobile application.</p>
 
@@ -306,6 +306,7 @@
       <li><strong>Android Auto with the phone app closed</strong> &mdash; while your phone is connected to Android Auto, the App reads your location so the car screen can show your nearest mile marker, road and weather, even when the MileCheck app is not open on the phone. It stops when you disconnect from the car. The mile marker is worked out on your device. For weather, an approximate location is sent to the National Weather Service, the same as on the phone.</li>
       <li><strong>Plan a highway corridor</strong> — if you use the Premium route-planning feature, your current location and your typed destination are sent to Google Routes API and Google Places API via our server. See the Google Maps Platform entry under Third-Party Services for details.</li>
       <li><strong>Alert you to nearby wildfires</strong> — if you turn on wildfire alerts (off by default), a rounded, approximate location is stored with your notification registration so we can notify you about new fires near you even when the app is closed. See Push Notifications below.</li>
+      <li><strong>Live traffic (anonymous speed sharing)</strong> &mdash; while the App is open, it can share the highway stretch you are on and your speed so every driver sees live traffic. You can turn this off in Settings. See Live Traffic below.</li>
     </ul>
     <p><strong>Important:</strong> Your precise GPS coordinates are processed on your device for milepost calculations, and your precise coordinates and trip history are never stored on our servers. Approximate location is sent to third parties to retrieve weather, route planning, and road alert data, as detailed below. The one exception where location is <em>retained</em> on our server is the optional wildfire-alert feature, which stores a rounded, approximate location with your notification registration &mdash; described in full under Push Notifications.</p>
 
@@ -319,6 +320,21 @@
       <li>An optional GPS path of the trip (used to draw a mini-map of your route in the Trips tab)</li>
     </ul>
     <p>Trip data is stored locally on your device. You can configure how long trips are kept (3, 7, 14, 30, 90 days, or forever) in Settings, delete individual trips, or clear all trip history from the Trips tab at any time.</p>
+
+    <h2>Live Traffic (anonymous speed sharing)</h2>
+    <p>To show live traffic, MileCheck combines the speeds of drivers who have the App open. This is built so it cannot be tied to you.</p>
+    <div class="highlight">
+      <div class="highlight-label">What the App sends, about once a minute while it is open</div>
+      <ul>
+        <li>The highway stretch you are on, worked out on your device from our mile marker data (for example &ldquo;I-90 eastbound, mile 52&rdquo;), not your GPS coordinates</li>
+        <li>Your speed, rounded to a whole number, and the minute it was measured</li>
+        <li>A random number made new for each trip, so we can count different cars. It is not stored on your device after the trip and is not linked to any other identifier</li>
+      </ul>
+    </div>
+    <p><strong>What it never sends:</strong> your name, email, phone number, account, advertising or device identifiers, your subscription identifier, GPS coordinates, or anything from the first and last mile of a trip. Nothing is sent from city streets or parking lots, only from highway stretches in our mile marker data.</p>
+    <p><strong>What we keep:</strong> the individual speed notes are combined with other drivers and deleted within 10 minutes. We keep only combined speeds for each highway stretch (for example, the typical speed on a stretch at 5 PM on Fridays), which contain no trip numbers and cannot be traced to a driver. We do not keep IP addresses for this feature.</p>
+    <p><strong>No login, never sold.</strong> You do not need an account. We do not sell this data, now or ever.</p>
+    <p><strong>Turning it off:</strong> Settings &rsaquo; Preferences &rsaquo; &ldquo;Share anonymous speed&rdquo;. When it is off, nothing is sent and you still see live traffic.</p>
 
     <h2>Subscriptions and Purchases</h2>
     <p>MileCheck offers an optional premium subscription to unlock additional features (map, alerts, and trip logging). Here is how subscription data is handled:</p>
@@ -352,6 +368,11 @@
     </ul>
 
     <p>We collect <strong>anonymous, aggregate feature-usage counters</strong> to understand which features are used (for example, how many times a crosswind warning was shown, or a route was planned). Each event records only the feature name, an optional two-letter US state, and an optional short category tag. These counters are <strong>never</strong> linked to you: they contain no coordinates, no routes or mileposts, no device, user, or session identifiers, no IP address, and no user-agent information. They cannot be used to identify you or reconstruct your travel.</p>
+
+    <h3>App performance and usage (Expo Observe)</h3>
+    <p>We use Expo Observe, from the company that makes the tools we build MileCheck with, to see how fast screens load and which features are used (for example &ldquo;opened the Map&rdquo;, &ldquo;opened the upgrade screen&rdquo;, &ldquo;planned a route&rdquo;). These events include the app version, device model and OS version, and a random app identifier that is also used for your anonymous subscription record. They do not include your name, email, phone number, GPS coordinates, routes, or trip history. <!-- REVIEW: confirm against PR 184 code; if the shared id is dropped, delete the identifier sentence. --></p>
+    <h3>Upgrade screen errors</h3>
+    <p>If the upgrade screen cannot load prices (for example, Google Play is out of date or there is no connection), the App records the kind of error so we can fix it. This record contains no personal information.</p>
 
     <h2>Push Notifications</h2>
     <p>MileCheck offers two kinds of optional push notifications: <strong>Seattle drawbridge openings</strong> and <strong>nearby wildfire alerts</strong>. Both are <strong>off by default</strong> and both work even while the app is closed, which means we have to store a small amount of information on our server (Cloudflare) while they are turned on.</p>
@@ -429,6 +450,7 @@
       <li><strong>Google Routes API and Places API (Premium route planning only)</strong> — The Premium route-planning feature uses Google Routes API and Places API (via our Cloudflare Worker) to search destinations and calculate highway corridor route options. When you use these features, your current location, the text you type into the destination search, and the chosen destination coordinates are sent to Google via our server. This data is used to answer that request; we do not store it. If you do not use route planning, no data is sent to Google Routes or Places. See <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google&rsquo;s Privacy Policy</a>.</li>
       <li><strong>Expo Push, Apple Push Notification service (APNs), Google Firebase Cloud Messaging (FCM)</strong> — Used to deliver optional bridge-opening notifications. If you follow a bridge, your anonymous device push token is shared with these services solely to deliver those notifications. No personal information is sent. See <a href="https://expo.dev/privacy" target="_blank" rel="noopener">Expo&rsquo;s Privacy Policy</a>.</li>
       <li><strong>Sentry</strong> — Anonymous crash reports and error logs to improve app stability. See <a href="https://sentry.io/privacy/" target="_blank" rel="noopener">Sentry&rsquo;s Privacy Policy</a></li>
+      <li><strong>Expo Observe</strong> &mdash; App performance and feature-usage events, as described above. See <a href="https://expo.dev/privacy" target="_blank" rel="noopener">Expo&rsquo;s Privacy Policy</a>.</li>
       <li><strong>RevenueCat</strong> — Subscription management service. Processes anonymous subscription data. See <a href="https://www.revenuecat.com/privacy" target="_blank" rel="noopener">RevenueCat&rsquo;s Privacy Policy</a></li>
       <li><strong>Apple App Store / Google Play</strong> — Process subscription purchases. See <a href="https://www.apple.com/legal/privacy/" target="_blank" rel="noopener">Apple&rsquo;s Privacy Policy</a> and <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google&rsquo;s Privacy Policy</a></li>
     </ul>
