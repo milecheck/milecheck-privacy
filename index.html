@@ -284,13 +284,13 @@
   <main class="content">
     <p class="doc-label">Legal</p>
     <h1>Privacy Policy</h1>
-    <p class="last-updated">Last updated <span class="mono">December 8, 2026</span></p>
+    <p class="last-updated">Last updated <span class="mono">December 19, 2026</span></p>
 
     <p class="intro">MileCheck (&ldquo;the App&rdquo;) is committed to protecting your privacy. This Privacy Policy explains how we collect, use, and safeguard your information when you use our mobile application.</p>
 
     <div class="highlight">
       <div class="highlight-label">Summary</div>
-      <p class="highlight-body">Your precise location is used <strong>on your device</strong> to find mile markers, and your trip history never leaves your phone. A few optional features send location off your device only to provide that feature: weather (to the National Weather Service), route planning (to Google, via our server), and wildfire alerts. If you turn on wildfire alerts, we store a <strong>rounded, approximate</strong> location (rounded to about 11 km / 7 miles) with your notification registration so we can tell you about new fires near you &mdash; see Push Notifications below. We use Sentry to collect anonymous crash reports to improve stability. Subscription purchases are processed by Apple and Google, not by MileCheck. We also collect anonymous, aggregate feature-usage counters that contain no location, identifiers, or personal information. <strong>The App never sells your location or your data</strong>, and never shares personally identifiable information with third parties. The website is different: it shows ads from Mediavine, see Our Website below.</p>
+      <p class="highlight-body">Your precise location is used <strong>on your device</strong> to find mile markers, and your trip history never leaves your phone. A few optional features send location off your device only to provide that feature: weather (to the National Weather Service), route planning (to Google, via our server), and wildfire alerts. If you turn on wildfire alerts, we store a <strong>rounded, approximate</strong> location (rounded to about 11 km / 7 miles) with your notification registration so we can tell you about new fires near you &mdash; see Push Notifications below. We use Sentry to collect crash reports and in-app usage events to improve stability and see how the app is used. They carry a random app ID that is not tied to your name or email. Subscription purchases are processed by Apple and Google, not by MileCheck. We also collect anonymous, aggregate feature-usage counters that contain no location, identifiers, or personal information. <strong>The App never sells your location or your data</strong>, and never shares personally identifiable information with third parties. The website is different: it shows ads from Mediavine, see Our Website below.</p>
     </div>
 
     <h2>Information We Access</h2>
@@ -338,7 +338,16 @@
       <ul>
         <li>App version and device model/OS version</li>
         <li>Error stack traces</li>
-        <li>Anonymous breadcrumbs of in-app actions (e.g., &ldquo;opened Map tab,&rdquo; &ldquo;tapped Premium button&rdquo;) that help us reproduce bugs</li>
+        <li>Breadcrumbs of in-app actions (e.g., &ldquo;opened Map tab,&rdquo; &ldquo;tapped Premium button&rdquo;) that help us reproduce bugs</li>
+        <li>Usage events, sent to Sentry Logs and added to any crash report as breadcrumbs:
+          <ul>
+            <li>Which screens you open, and how many seconds you spend on each</li>
+            <li>Each step of the subscription screen: shown, plan chosen, purchase started, trial started, purchase completed, canceled, failed, restore tapped, and closed</li>
+            <li>That you used a feature, such as a search, a route plan, opening a camera or alert, tapping share, connecting to a car, or being asked for location permission and the answer you gave. For these we send the kind of action, not what you typed or where you were</li>
+          </ul>
+        </li>
+        <li>Your platform (iOS or Android)</li>
+        <li>Your RevenueCat anonymous app user ID. It is added to every usage event and every crash report. It is random and is not tied to your name or email. It lets us match a crash or a canceled purchase to the screens that came before it. See RevenueCat above.</li>
       </ul>
     </div>
 
@@ -347,11 +356,13 @@
       <li>Your GPS location or coordinates</li>
       <li>Your trip log data or travel history</li>
       <li>Your name, email, or contact information</li>
-      <li>Payment or subscription details</li>
-      <li>Any personally identifiable information</li>
+      <li>Search text, notes, messages, descriptions, or comments you type</li>
+      <li>Payment card details. Subscription steps are sent as event names only, such as &ldquo;purchase completed&rdquo;</li>
     </ul>
 
-    <p>We collect <strong>anonymous, aggregate feature-usage counters</strong> to understand which features are used (for example, how many times a crosswind warning was shown, or a route was planned). Each event records only the feature name, an optional two-letter US state, and an optional short category tag. These counters are <strong>never</strong> linked to you: they contain no coordinates, no routes or mileposts, no device, user, or session identifiers, no IP address, and no user-agent information. They cannot be used to identify you or reconstruct your travel.</p>
+    <p>Before an event is sent, the app removes any field named for location, coordinates, address, email, phone, name, search text, notes, messages, descriptions, or comments. This filter works on field names. Sentry also records the technical details any crash report includes, such as device model and OS version. The random app ID is an identifier, and we do not describe these reports or events as fully anonymous.</p>
+
+    <p>We collect <strong>anonymous, aggregate feature-usage counters</strong> to understand which features are used (for example, how many times a crosswind warning was shown, or a route was planned). Each event records only the feature name, an optional two-letter US state, and an optional short category tag. These counters are <strong>never</strong> linked to you: they contain no coordinates, no routes or mileposts, no device, user, or session identifiers, no IP address, and no user-agent information. They cannot be used to identify you or reconstruct your travel. This applies only to these counters. The Sentry usage events and crash reports described above are separate, and they do carry the random RevenueCat app ID.</p>
 
     <h2>Push Notifications</h2>
     <p>MileCheck offers two kinds of optional push notifications: <strong>Seattle drawbridge openings</strong> and <strong>nearby wildfire alerts</strong>. Both are <strong>off by default</strong> and both work even while the app is closed, which means we have to store a small amount of information on our server (Cloudflare) while they are turned on.</p>
@@ -408,7 +419,7 @@
       <li><strong>Bridge notification data</strong> — If you follow a bridge for alerts, an anonymous push token and the bridges you follow are stored on our Cloudflare server (no location, no personal information). Removed when you unfollow all bridges; auto-expires after 60 days.</li>
       <li><strong>Wildfire alert data</strong> — If you turn wildfire alerts on, an anonymous push token, your alert preferences, and a single <strong>rounded, approximate</strong> location (rounded to about 11 km / 7 miles) are stored on our Cloudflare server. Removed when you turn wildfire alerts off; auto-expires after 60 days without an update.</li>
       <li><strong>Subscription status</strong> — Cached locally by RevenueCat SDK for offline access. Synced with Apple/Google servers when online.</li>
-      <li><strong>Crash reports</strong> — Sent to Sentry for error analysis, anonymized, stored for 90 days.</li>
+      <li><strong>Crash reports and usage events</strong> — Sent to Sentry with a random app ID and no location. Crash reports are stored for 90 days.</li>
     </ul>
 
     <h2>Third-Party Services</h2>
@@ -448,7 +459,7 @@
       <li>Trip logs can be deleted individually or all at once from the Log tab</li>
       <li>Uninstalling the app removes all locally stored data (trips, settings, cached subscription status)</li>
       <li>Bridge notifications: unfollow all bridges to remove your push token from our server (tokens also auto-expire after 60 days)</li>
-      <li>Crash reports sent to Sentry are anonymized and automatically deleted after 90 days</li>
+      <li>Crash reports sent to Sentry are automatically deleted after 90 days. To ask us to delete usage events or crash data tied to your app ID, contact <a href="mailto:info@milecheckapp.com">info@milecheckapp.com</a></li>
       <li>To cancel your subscription, use your device&rsquo;s App Store or Google Play subscription settings</li>
     </ul>
 
