@@ -284,7 +284,7 @@
   <main class="content">
     <p class="doc-label">Legal</p>
     <h1>Privacy Policy</h1>
-    <p class="last-updated">Last updated <span class="mono">December 19, 2026</span></p>
+    <p class="last-updated">Last updated <span class="mono">December 20, 2026</span></p>
 
     <p class="intro">MileCheck (&ldquo;the App&rdquo;) is committed to protecting your privacy. This Privacy Policy explains how we collect, use, and safeguard your information when you use our mobile application.</p>
 
@@ -401,7 +401,7 @@
     <ul>
       <li><strong>Sign-up forms:</strong> if you join a waitlist (for example the Dash display) or ask about a store board, we keep the details you type in, such as your email, name, role, business name, address and phone. We use them only to follow up on what you asked for. Email <a href="mailto:info@milecheckapp.com">info@milecheckapp.com</a> and we&rsquo;ll delete them.</li>
       <li><strong>Sponsors:</strong> businesses that sponsor a page pay through Stripe. Stripe handles the card. We receive the business name, contact and billing email, phone, website and the sponsor text.</li>
-      <li><strong>No ads:</strong> the website does not show ads from ad networks. The App does not show ads.</li>
+      <li><strong>No ads:</strong> the website does not show ads from ad networks. The App uses no ad networks and no ad tracking. It shows one clearly marked sponsor spot at the top of the Menu.</li>
       <li><strong>Amazon links:</strong> some pages link to products on Amazon. MileCheck is an Amazon Associate and earns from qualifying purchases. If you follow one of those links, Amazon may set cookies under its own <a href="https://www.amazon.com/gp/help/customer/display.html?nodeId=468496" target="_blank" rel="noopener">privacy notice</a>. We see only totals, never who bought what.</li>
       <li><strong>Reader support:</strong> you can choose to pay MileCheck LLC a one-time amount through Stripe. It is voluntary support, not a charitable donation, and it does not include the App subscription. Stripe handles the card or Apple Pay and Google Pay, under <a href="https://stripe.com/privacy" target="_blank" rel="noopener">Stripe&rsquo;s privacy policy</a>. We receive the amount, the date and the email for the receipt. Refunds: email <a href="mailto:info@milecheckapp.com">info@milecheckapp.com</a> within 14 days.</li>
       <li><strong>Browser storage for the support card:</strong> the website stores a few small values in your browser so the support card does not keep asking: when you closed it, whether you paid, which headline you saw, and the page to return to after paying. They stay in your browser and are not sent to us. Clearing site data resets them.</li>
@@ -411,6 +411,9 @@
       <li><strong>Google Analytics:</strong> the website uses Google Analytics to count visits and see which pages are used. Google Analytics sets cookies and receives your IP address and basic browser and device details. The App does not use Google Analytics. To opt out on the website, use <a href="https://tools.google.com/dlpage/gaoptout" target="_blank" rel="noopener">Google&rsquo;s opt-out browser add-on</a>, or block cookies in your browser. See <a href="https://www.google.com/policies/privacy/partners/" target="_blank" rel="noopener">How Google uses data when you use our partners&rsquo; sites or apps</a>.</li>
     </ul>
     
+    <h2>Vehicle details, reports and photos stay on your phone</h2>
+    <p>These are stored only on your phone: tire size and pressure, insurance company, policy number and phone, odometer readings, pre-trip checks, and incident reports with their photos. MileCheck does not receive them. They leave your phone only if you share, email or export them yourself.</p>
+
     <h2>How Your Data is Stored</h2>
     <ul>
       <li><strong>Location data</strong> — Processed on your device in real-time for mile markers; precise coordinates are never stored on our servers. Sent off-device only to provide an optional feature you use (weather, route planning, wildfire alerts), as described above.</li>
@@ -430,6 +433,10 @@
       <li><strong>National Weather Service (NWS)</strong> — The App fetches local weather (temperature, conditions, wind, sunrise/sunset) from the U.S. National Weather Service API. Your approximate location is sent to NWS to retrieve weather for your area. No personal information is sent.</li>
       <li><strong>Google Maps Platform (map tiles)</strong> — Map display on both iOS and Android uses Google Maps tiles. Google may receive map tile requests for your viewport. See <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google&rsquo;s Privacy Policy</a>.</li>
       <li><strong>Google Routes API and Places API (Premium route planning only)</strong> — The Premium route-planning feature uses Google Routes API and Places API (via our Cloudflare Worker) to search destinations and calculate highway corridor route options. When you use these features, your current location, the text you type into the destination search, and the chosen destination coordinates are sent to Google via our server. This data is used to answer that request; we do not store it. If you do not use route planning, no data is sent to Google Routes or Places. See <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google&rsquo;s Privacy Policy</a>.</li>
+      <li><strong>OpenStreetMap (Overpass)</strong> &mdash; For the cross-street line when you are off a highway, our server asks a public Overpass server for OpenStreetMap street data. We send only a rough area of about 100 m, not your exact location, and no device or user ID. The answer is cached on our server. The Overpass server&rsquo;s operator may keep its own request logs, which we do not control. Map data &copy; OpenStreetMap contributors.</li>
+      <li><strong>Apple (iOS) or Google (Android) reverse geocoding</strong> &mdash; To name the street you are on for the same off-highway line, the App asks your phone&rsquo;s operating system to turn your location into a street name. Apple does this on iOS and Google on Android, under their own privacy policies. The coordinates are rounded to about 10 m first.</li>
+      <li><strong>Weather radar</strong> &mdash; Radar images load from our own radar server. If it is unavailable, the App falls back to radar tiles from Iowa State University&rsquo;s Mesonet. Either one sees the map tile requested, which reflects the area you are viewing.</li>
+      <li><strong>Traffic camera images</strong> &mdash; Camera pictures are fetched through our Cloudflare Worker from the state or camera owner&rsquo;s server. The camera owner sees our server&rsquo;s request, not your phone&rsquo;s IP address.</li>
       <li><strong>Expo Push, Apple Push Notification service (APNs), Google Firebase Cloud Messaging (FCM)</strong> — Used to deliver optional bridge-opening notifications. If you follow a bridge, your anonymous device push token is shared with these services solely to deliver those notifications. No personal information is sent. See <a href="https://expo.dev/privacy" target="_blank" rel="noopener">Expo&rsquo;s Privacy Policy</a>.</li>
       <li><strong>Sentry</strong> — Crash reports, error logs and usage events, with a random app ID and no location or typed text. See <a href="https://sentry.io/privacy/" target="_blank" rel="noopener">Sentry&rsquo;s Privacy Policy</a></li>
       <li><strong>RevenueCat</strong> — Subscription management service. Processes anonymous subscription data. See <a href="https://www.revenuecat.com/privacy" target="_blank" rel="noopener">RevenueCat&rsquo;s Privacy Policy</a></li>
